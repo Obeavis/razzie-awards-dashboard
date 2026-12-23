@@ -55,6 +55,15 @@ describe("Pagination", () => {
     expect(go).toHaveBeenCalledWith({ page: "" }, true);
   });
 
+  it("after the last page, offers the last existing page as the previous one and hides the summary", async () => {
+    render(<Pagination current={99} total={14} texts={pagination} />);
+    await userEvent.click(screen.getByRole("button", { name: "Anterior" }));
+
+    expect(go).toHaveBeenCalledWith({ page: "14" }, true);
+    expect(screen.queryByText(/Mostrando/)).not.toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Próxima" })).toBeDisabled();
+  });
+
   it("disables previous on the first page, next on the last and the current page", () => {
     const { unmount } = renderAt(1);
     expect(screen.getByRole("button", { name: "Anterior" })).toBeDisabled();

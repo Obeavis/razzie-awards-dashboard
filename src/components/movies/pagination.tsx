@@ -10,7 +10,7 @@ type PaginationProps = {
   current: number;
   total: number;
   texts: { label: string; previous: string; next: string; page: string; summary: string };
-  summary: { from: number; to: number; total: number };
+  summary?: { from: number; to: number; total: number };
 };
 
 const itemClassName =
@@ -53,9 +53,9 @@ export function Pagination({ current, total, texts, summary }: PaginationProps) 
 
   return (
     <nav aria-label={texts.label} className="mt-6 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
-      <p className="text-sm text-fg-muted">{fill(texts.summary, summary)}</p>
+      {summary && <p className="text-sm text-fg-muted">{fill(texts.summary, summary)}</p>}
       <ul className="flex flex-wrap items-center gap-1">
-        <li className="mr-2">{pageButton(current - 1, <><Chevron direction="left" />{texts.previous}</>, stepClassName)}</li>
+        <li className="mr-2">{pageButton(Math.min(current - 1, total), <><Chevron direction="left" />{texts.previous}</>, stepClassName)}</li>
         {pageWindow(current, total).map((item, index) => (
           <li key={item === "gap" ? `gap-${index}` : item} className="hidden sm:block">
             {item === "gap" ? (

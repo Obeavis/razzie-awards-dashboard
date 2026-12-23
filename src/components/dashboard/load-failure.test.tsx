@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { act, render, screen } from "@testing-library/react";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
@@ -45,4 +45,19 @@ describe("LoadFailure", () => {
     expect(refresh).toHaveBeenCalledTimes(1);
   });
 
+  it("shows the toast again, under a new id, when the refresh ends and the data still fails", async () => {
+    let release = () => {};
+    refresh.mockImplementation(() => new Promise<void>((resolve) => (release = resolve)));
+    render(<LoadFailure {...props} />);
+    expect(toast.error).toHaveBeenCalledTimes(1);
+
+    await act(async () => toastAction().onClick({}));
+    expect(toast.error).toHaveBeenCalledTimes(1);
+
+    await act(async () => release());
+
+    expect(toast.error).toHaveBeenCalledTimes(2);
+    const ids = vi.mocked(toast.error).mock.calls.map(([, config]) => (config as { id: string }).id);
+    expect(ids[1]).not.toBe(ids[0]);
+  });
 });
