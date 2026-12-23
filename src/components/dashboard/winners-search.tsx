@@ -32,7 +32,7 @@ export function WinnersSearch({ action, texts, children }: WinnersSearchProps) {
     <>
       <form action={action} onSubmit={search} className="mb-4 flex items-end gap-2">
         <div className="min-w-0 flex-1">
-          <label htmlFor="winners-year" className="mb-1 block text-sm text-fg-muted">
+          <label htmlFor="winners-year" className="mb-1 block text-sm text-foreground-muted">
             {texts.label}
           </label>
           <input
@@ -42,7 +42,7 @@ export function WinnersSearch({ action, texts, children }: WinnersSearchProps) {
             autoComplete="off"
             maxLength={4}
             placeholder={texts.placeholder}
-            className="h-11 w-full rounded-control border border-field bg-canvas px-3 placeholder:text-fg-muted"
+            className="h-11 w-full rounded-control border border-field bg-canvas px-3 placeholder:text-foreground-muted"
           />
         </div>
         <SubmitButton pending={pending}>{texts.submit}</SubmitButton>

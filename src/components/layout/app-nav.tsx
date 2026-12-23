@@ -25,7 +25,7 @@ export function AppNav({ lang, labels }: AppNavProps) {
             <Link
               href={href}
               aria-current={active ? "page" : undefined}
-              className="flex h-12 items-center justify-center border-b-2 border-transparent px-2 text-base text-fg-muted transition-colors hover:text-fg aria-[current=page]:border-primary aria-[current=page]:font-semibold aria-[current=page]:text-fg md:h-16"
+              className="flex h-12 items-center justify-center border-b-2 border-transparent px-2 text-base text-foreground-muted transition-colors hover:text-foreground aria-[current=page]:border-primary aria-[current=page]:font-semibold aria-[current=page]:text-foreground md:h-16"
             >
               {label}
             </Link>

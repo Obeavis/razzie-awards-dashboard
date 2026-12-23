@@ -61,14 +61,14 @@ export function ErrorView({ texts, picture = errorPicture, action }: ErrorViewPr
         className={`h-auto ${picture.className}`}
       />
       {texts.badge && (
-        <p className="mt-8 rounded-full border border-raspberry px-4 py-1 text-sm font-semibold uppercase tracking-wide text-raspberry">
+        <p className="mt-8 rounded-full border border-raspberry px-4 py-1 text-sm font-semibold uppercase tracking-wide text-foreground">
           {texts.badge}
         </p>
       )}
       <h1 className={`${texts.badge ? "mt-4" : "mt-8"} text-4xl font-extrabold tracking-tight sm:text-6xl`}>
         {texts.title}
       </h1>
-      <p className="mt-3 max-w-xl text-lg text-fg-muted">{texts.description}</p>
+      <p className="mt-3 max-w-xl text-lg text-foreground-muted">{texts.description}</p>
       {action}
     </div>
   );

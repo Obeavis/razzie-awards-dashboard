@@ -5,6 +5,7 @@ import { Suspense, useEffect } from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { MoviesBrowser, useMoviesNavigation } from "@/components/movies/movies-browser";
+import { ResultAnnouncement } from "@/components/movies/result-announcement";
 import { getDictionary } from "@/i18n/get-dictionary";
 
 vi.mock("next/navigation", () => ({ useRouter: vi.fn() }));
@@ -30,6 +31,7 @@ function browser(params: Record<string, string>) {
     <Suspense fallback={null}>
       <MoviesBrowser action="/pt/movies" searchParams={Promise.resolve(params)} texts={texts}>
         <p>resultado atual</p>
+        <ResultAnnouncement text="Mostrando 1–15 de 206 filmes" />
         <NextPage />
       </MoviesBrowser>
     </Suspense>
@@ -83,6 +85,17 @@ describe("MoviesBrowser", () => {
     await userEvent.click(screen.getByRole("button", { name: "Filtrar" }));
 
     expect(push).toHaveBeenCalledWith("/pt/movies", { scroll: false });
+  });
+
+  it("announces the result in a status region that outlives the result itself", async () => {
+    holdNavigation();
+    await renderBrowser();
+    const region = screen.getByText("Mostrando 1–15 de 206 filmes");
+    expect(region).toHaveAttribute("role", "status");
+
+    await userEvent.click(screen.getByRole("button", { name: "Filtrar" }));
+    expect(region).toBeEmptyDOMElement();
+    await act(async () => release());
   });
 
   it("replaces the result with a skeleton while the new one loads", async () => {

@@ -54,7 +54,7 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
           style={
             {
               "--normal-bg": "var(--color-surface)",
-              "--normal-text": "var(--color-fg)",
+              "--normal-text": "var(--color-foreground)",
               "--normal-border": "var(--color-field)",
               "--border-radius": "var(--radius-panel)",
             } as React.CSSProperties

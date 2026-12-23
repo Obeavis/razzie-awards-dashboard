@@ -24,13 +24,13 @@ function IntervalList({
 }) {
   return (
     <div>
-      <h3 className="text-sm font-medium text-fg-muted">{heading}</h3>
+      <h3 className="text-sm font-medium text-foreground-muted">{heading}</h3>
       <ul className="mt-2 divide-y divide-line">
         {items.map(({ producer, interval, previousWin, followingWin }) => (
           <li key={`${producer}-${previousWin}`} className="py-3">
             <p className="font-semibold">{producer}</p>
-            <p className="tabular-nums text-fg-muted">
-              <span className="text-fg">{plural(lang, interval, texts.intervals.years)}</span>,{" "}
+            <p className="tabular-nums text-foreground-muted">
+              <span className="text-foreground">{plural(lang, interval, texts.intervals.years)}</span>,{" "}
               {fill(texts.intervals.span, { previous: previousWin, following: followingWin })}
             </p>
           </li>

@@ -36,5 +36,5 @@ export function PanelSkeleton({ label, rows, instant = false }: { label: string;
 }
 
 export function PanelMessage({ children }: { children: ReactNode }) {
-  return <p className="py-2 text-fg-muted">{children}</p>;
+  return <p className="py-2 text-foreground-muted">{children}</p>;
 }

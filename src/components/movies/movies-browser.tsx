@@ -7,6 +7,7 @@ import {
   useCallback,
   useContext,
   useMemo,
+  useState,
   useRef,
   useTransition,
   type SubmitEvent,
@@ -21,6 +22,7 @@ import { firstParam, type SearchParams } from "@/lib/search-params";
 type Navigation = {
   go: (changes: Record<string, string>, fromPagination?: boolean) => void;
   scrollIfRequested: () => void;
+  announce: (text: string) => void;
 };
 
 const NavigationContext = createContext<Navigation | null>(null);
@@ -105,7 +107,8 @@ export function MoviesBrowser({ action, searchParams, texts, children }: MoviesB
     });
   };
 
-  const navigation = useMemo(() => ({ go, scrollIfRequested }), [go, scrollIfRequested]);
+  const [announcement, announce] = useState("");
+  const navigation = useMemo(() => ({ go, scrollIfRequested, announce }), [go, scrollIfRequested]);
   const { filters } = texts;
   const fieldsKey = [current.year, current.winner, current.size].map(paramText).join("|");
 
@@ -113,7 +116,7 @@ export function MoviesBrowser({ action, searchParams, texts, children }: MoviesB
     <NavigationContext value={navigation}>
       <form onSubmit={filter} action={action} className="mb-6 grid grid-cols-2 items-end gap-3 lg:grid-cols-[1fr_1fr_1fr_auto]">
         <div key={`year-${fieldsKey}`} className="col-span-2 min-w-0 lg:col-span-1">
-          <label htmlFor="movies-year" className="mb-1 block text-sm text-fg-muted">
+          <label htmlFor="movies-year" className="mb-1 block text-sm text-foreground-muted">
             {filters.year}
           </label>
           <input
@@ -124,11 +127,11 @@ export function MoviesBrowser({ action, searchParams, texts, children }: MoviesB
             maxLength={4}
             defaultValue={paramText(current.year)}
             placeholder={filters.yearPlaceholder}
-            className={`${fieldClassName} placeholder:text-fg-muted`}
+            className={`${fieldClassName} placeholder:text-foreground-muted`}
           />
         </div>
         <div key={`winner-${fieldsKey}`} className="min-w-0">
-          <label htmlFor="movies-winner" className="mb-1 block text-sm text-fg-muted">
+          <label htmlFor="movies-winner" className="mb-1 block text-sm text-foreground-muted">
             {filters.winner}
           </label>
           <select id="movies-winner" name="winner" defaultValue={paramText(current.winner)} className={fieldClassName}>
@@ -138,7 +141,7 @@ export function MoviesBrowser({ action, searchParams, texts, children }: MoviesB
           </select>
         </div>
         <div key={`size-${fieldsKey}`} className="min-w-0">
-          <label htmlFor="movies-size" className="mb-1 block text-sm text-fg-muted">
+          <label htmlFor="movies-size" className="mb-1 block text-sm text-foreground-muted">
             {filters.size}
           </label>
           <select
@@ -158,6 +161,9 @@ export function MoviesBrowser({ action, searchParams, texts, children }: MoviesB
           <SubmitButton pending={filtering}>{filters.submit}</SubmitButton>
         </div>
       </form>
+      <p role="status" className="sr-only">
+        {filtering || paging ? "" : announcement}
+      </p>
       <div ref={regionRef} className="scroll-mt-24">
         {filtering || paging ? (
           <PanelSkeleton label={texts.loading} rows={RESULT_ROWS} instant />

@@ -8,8 +8,8 @@
   --color-primary: #a2ad8c;
   --color-gold: #c5a66a;
   --color-raspberry: #b23a48;
-  --color-fg: #f5f4eb;
-  --color-fg-muted: #a8aca1;
+  --color-foreground: #f5f4eb;
+  --color-foreground-muted: #a8aca1;
 
   --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
 
@@ -46,7 +46,7 @@
 
   body {
     background: var(--color-canvas);
-    color: var(--color-fg);
+    color: var(--color-foreground);
     font-family: var(--font-sans);
   }
 

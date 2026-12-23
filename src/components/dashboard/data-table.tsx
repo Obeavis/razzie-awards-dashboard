@@ -11,7 +11,7 @@ export function DataTable({ caption, columns, rows }: DataTableProps) {
     <table className="w-full border-collapse text-left tabular-nums">
       <caption className="sr-only">{caption}</caption>
       <thead>
-        <tr className="border-b border-line text-sm text-fg-muted">
+        <tr className="border-b border-line text-sm text-foreground-muted">
           {columns.map(({ label, align }) => (
             <th key={label} scope="col" className={`py-2 pr-3 font-medium last:pr-0 ${align === "right" ? "text-right" : ""}`}>
               {label}
