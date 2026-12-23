@@ -10,6 +10,7 @@ import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries/pt";
 import { fill } from "@/i18n/format";
 import { AppError } from "@/lib/app-error";
+import { firstParam, type SearchParams } from "@/lib/search-params";
 import { settle } from "@/lib/settle";
 
 type Texts = Dictionary["dashboard"];
@@ -19,10 +20,10 @@ export async function WinnersResult({
   searchParams,
 }: {
   texts: Texts;
-  searchParams: Promise<{ year?: string | string[] }>;
+  searchParams: Promise<SearchParams>;
 }) {
   const { year } = await searchParams;
-  const value = Array.isArray(year) ? year[0] : year;
+  const value = firstParam(year);
   if (!value) return <PanelMessage>{texts.winners.hint}</PanelMessage>;
 
   await connection();
@@ -51,7 +52,7 @@ export function WinnersPanel({
 }: {
   lang: Locale;
   texts: Texts;
-  searchParams: Promise<{ year?: string | string[] }>;
+  searchParams: Promise<SearchParams>;
 }) {
   return (
     <Panel id="winners" title={texts.winners.title}>

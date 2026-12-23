@@ -8,11 +8,11 @@ import { PanelSkeleton } from "@/components/dashboard/panel";
 
 type LoadFailureProps = {
   rows: number;
+  instant?: boolean;
   texts: { loading: string; loadError: { toast: string; retry: string } };
-  onRetry?: () => void;
 };
 
-export function LoadFailure({ rows, texts, onRetry }: LoadFailureProps) {
+export function LoadFailure({ rows, instant, texts }: LoadFailureProps) {
   const router = useRouter();
   const [refreshing, startTransition] = useTransition();
   const wasRefreshing = useRef(false);
@@ -21,16 +21,9 @@ export function LoadFailure({ rows, texts, onRetry }: LoadFailureProps) {
     showLoadError({
       message: texts.loadError.toast,
       retryLabel: texts.loadError.retry,
-      onRetry: (event) => {
-        if (!navigator.onLine) {
-          event.preventDefault();
-          return;
-        }
-        if (onRetry) onRetry();
-        else startTransition(() => router.refresh());
-      },
+      onRetry: () => startTransition(() => router.refresh()),
     });
-  }, [texts.loadError.toast, texts.loadError.retry, onRetry, router]);
+  }, [texts.loadError.toast, texts.loadError.retry, router]);
 
   useEffect(trackLoadFailure, []);
 
@@ -47,5 +40,5 @@ export function LoadFailure({ rows, texts, onRetry }: LoadFailureProps) {
     }
   }, [refreshing, show]);
 
-  return <PanelSkeleton label={texts.loading} rows={rows} />;
+  return <PanelSkeleton label={texts.loading} rows={rows} instant={instant} />;
 }

@@ -40,27 +40,9 @@ describe("LoadFailure", () => {
 
   it("refreshes the data from the toast action", () => {
     render(<LoadFailure {...props} />);
-    toastAction().onClick({ preventDefault: vi.fn() });
+    toastAction().onClick({});
 
     expect(refresh).toHaveBeenCalledTimes(1);
   });
 
-  it("uses the given retry handler instead of refreshing", () => {
-    const onRetry = vi.fn();
-    render(<LoadFailure {...props} onRetry={onRetry} />);
-    toastAction().onClick({ preventDefault: vi.fn() });
-
-    expect(onRetry).toHaveBeenCalledTimes(1);
-    expect(refresh).not.toHaveBeenCalled();
-  });
-
-  it("keeps the toast open and does not retry while offline", () => {
-    vi.spyOn(window.navigator, "onLine", "get").mockReturnValue(false);
-    render(<LoadFailure {...props} />);
-    const preventDefault = vi.fn();
-    toastAction().onClick({ preventDefault });
-
-    expect(preventDefault).toHaveBeenCalledTimes(1);
-    expect(refresh).not.toHaveBeenCalled();
-  });
 });
