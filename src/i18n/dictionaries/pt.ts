@@ -86,6 +86,12 @@ export const pt = {
     retry: "Tentar novamente",
     image: "Uma framboesa triste, sentada, com as mãos no rosto",
   },
+  notFound: {
+    title: "Página não encontrada.",
+    description: "A página que você procura não existe ou foi movida.",
+    back: "Voltar ao início",
+    image: "Uma framboesa confusa, coçando a cabeça, ao lado de uma claquete com o número 404",
+  },
   footer: { disclaimer: "Projeto independente, sem vínculo com os Razzie Awards®." },
   language: { label: "Idioma" },
 };
