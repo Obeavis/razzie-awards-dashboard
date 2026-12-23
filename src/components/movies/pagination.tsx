@@ -14,7 +14,7 @@ type PaginationProps = {
 };
 
 const itemClassName =
-  "flex h-8 min-w-8 cursor-pointer items-center justify-center rounded-control px-3 text-sm tabular-nums transition-colors disabled:cursor-not-allowed";
+  "flex h-11 min-w-11 cursor-pointer items-center justify-center rounded-control px-3 text-sm tabular-nums sm:h-8 sm:min-w-8 transition-colors disabled:cursor-not-allowed";
 const stepClassName = `${itemClassName} gap-2 border border-field px-3 font-medium text-fg hover:bg-surface disabled:border-line disabled:text-fg-muted/50 disabled:hover:bg-transparent`;
 const idleClassName = `${itemClassName} text-fg-muted hover:bg-surface hover:text-fg`;
 
