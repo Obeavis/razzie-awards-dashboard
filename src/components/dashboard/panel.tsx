@@ -24,9 +24,9 @@ export function Panel({ id, title, className = "", children }: PanelProps) {
   );
 }
 
-export function PanelSkeleton({ label, rows }: { label: string; rows: number }) {
+export function PanelSkeleton({ label, rows, instant = false }: { label: string; rows: number; instant?: boolean }) {
   return (
-    <div role="status" aria-label={label} className="animate-skeleton-in space-y-3">
+    <div role="status" aria-label={label} className={`space-y-3 ${instant ? "" : "animate-skeleton-in"}`}>
       <div aria-hidden="true" className="h-4 w-1/3 animate-pulse rounded-control bg-line" />
       {Array.from({ length: rows }, (_, row) => (
         <div key={row} aria-hidden="true" className="h-6 animate-pulse rounded-control bg-line" />

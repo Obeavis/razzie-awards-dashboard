@@ -1,4 +1,3 @@
-import type { MouseEvent } from "react";
 import { toast } from "sonner";
 
 let attempt = 0;
@@ -9,7 +8,7 @@ const currentId = () => (attempt === 0 ? "load-error" : `load-error-${attempt}`)
 type LoadErrorToast = {
   message: string;
   retryLabel: string;
-  onRetry: (event: MouseEvent<HTMLButtonElement>) => void;
+  onRetry: () => void;
 };
 
 export function showLoadError({ message, retryLabel, onRetry }: LoadErrorToast) {
@@ -22,9 +21,9 @@ export function showLoadError({ message, retryLabel, onRetry }: LoadErrorToast) 
     duration: Infinity,
     action: {
       label: retryLabel,
-      onClick: (event) => {
+      onClick: () => {
         closed = true;
-        onRetry(event);
+        onRetry();
       },
     },
   });
