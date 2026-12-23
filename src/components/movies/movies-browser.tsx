@@ -7,6 +7,7 @@ import {
   useCallback,
   useContext,
   useMemo,
+  useState,
   useRef,
   useTransition,
   type SubmitEvent,
@@ -21,6 +22,7 @@ import { firstParam, type SearchParams } from "@/lib/search-params";
 type Navigation = {
   go: (changes: Record<string, string>, fromPagination?: boolean) => void;
   scrollIfRequested: () => void;
+  announce: (text: string) => void;
 };
 
 const NavigationContext = createContext<Navigation | null>(null);
@@ -105,7 +107,8 @@ export function MoviesBrowser({ action, searchParams, texts, children }: MoviesB
     });
   };
 
-  const navigation = useMemo(() => ({ go, scrollIfRequested }), [go, scrollIfRequested]);
+  const [announcement, announce] = useState("");
+  const navigation = useMemo(() => ({ go, scrollIfRequested, announce }), [go, scrollIfRequested]);
   const { filters } = texts;
   const fieldsKey = [current.year, current.winner, current.size].map(paramText).join("|");
 
@@ -158,6 +161,9 @@ export function MoviesBrowser({ action, searchParams, texts, children }: MoviesB
           <SubmitButton pending={filtering}>{filters.submit}</SubmitButton>
         </div>
       </form>
+      <p role="status" className="sr-only">
+        {filtering || paging ? "" : announcement}
+      </p>
       <div ref={regionRef} className="scroll-mt-24">
         {filtering || paging ? (
           <PanelSkeleton label={texts.loading} rows={RESULT_ROWS} instant />

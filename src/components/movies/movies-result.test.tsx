@@ -23,6 +23,10 @@ vi.mock("@/components/movies/pagination", () => ({
   ),
 }));
 
+vi.mock("@/components/movies/result-announcement", () => ({
+  ResultAnnouncement: ({ text }: { text: string }) => <i data-testid="announcement" data-text={text} />,
+}));
+
 const { movies, dashboard } = getDictionary("pt");
 const movie = { id: 36, year: 1986, title: "Howard the Duck", studios: [], producers: [], winner: true };
 const page = { content: [movie], totalElements: 206, totalPages: 14, number: 1, size: 15 };
@@ -56,11 +60,18 @@ describe("MoviesResult", () => {
     expect(screen.getByText("pagina 2 de 14: 16-16 de 206")).toBeInTheDocument();
   });
 
+  it("announces the result summary to screen readers", async () => {
+    await renderResult({ page: "2" });
+
+    expect(screen.getByTestId("announcement")).toHaveAttribute("data-text", "Mostrando 16–16 de 206 filmes");
+  });
+
   it("says when no movie matches the filters", async () => {
     data.load = ok({ ...page, content: [], totalElements: 0, totalPages: 0, number: 0 });
     await renderResult({ year: "1900" });
 
     expect(screen.getByText(movies.empty)).toBeInTheDocument();
+    expect(screen.getByTestId("announcement")).toHaveAttribute("data-text", movies.empty);
   });
 
   it("keeps the pagination when the requested page is past the end", async () => {
@@ -76,6 +87,7 @@ describe("MoviesResult", () => {
     await renderResult({ year: "abc" });
 
     expect(screen.getByText(movies.invalid)).toBeInTheDocument();
+    expect(screen.getByTestId("announcement")).toHaveAttribute("data-text", movies.invalid);
   });
 
   it("keeps the skeleton and opens the error toast when the API fails", async () => {
