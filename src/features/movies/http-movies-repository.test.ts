@@ -1,4 +1,4 @@
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { createHttpMoviesRepository } from "@/features/movies/http-movies-repository";
 
@@ -26,7 +26,6 @@ function requestedUrl(fetchMock: ReturnType<typeof respondWith>) {
 describe("createHttpMoviesRepository", () => {
   const repository = createHttpMoviesRepository(BASE_URL);
 
-  beforeEach(() => vi.unstubAllGlobals());
   afterEach(() => vi.unstubAllGlobals());
 
   it("requests a page with only the informed filters", async () => {
