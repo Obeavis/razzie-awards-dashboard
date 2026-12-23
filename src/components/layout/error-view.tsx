@@ -61,7 +61,7 @@ export function ErrorView({ texts, picture = errorPicture, action }: ErrorViewPr
         className={`h-auto ${picture.className}`}
       />
       {texts.badge && (
-        <p className="mt-8 rounded-full border border-raspberry px-4 py-1 text-sm font-semibold uppercase tracking-wide text-raspberry">
+        <p className="mt-8 rounded-full border border-raspberry px-4 py-1 text-sm font-semibold uppercase tracking-wide text-fg">
           {texts.badge}
         </p>
       )}
