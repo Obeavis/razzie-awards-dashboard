@@ -9,7 +9,7 @@ function ResultBadge({ winner, texts }: { winner: boolean; texts: Texts }) {
       {texts.winner}
     </span>
   ) : (
-    <span className="text-sm text-fg-muted">{texts.nominee}</span>
+    <span className="text-sm text-foreground-muted">{texts.nominee}</span>
   );
 }
 
@@ -19,7 +19,7 @@ export function MoviesTable({ movies, texts }: { movies: Movie[]; texts: Texts }
       <table className="hidden w-full border-collapse text-left tabular-nums md:table">
         <caption className="sr-only">{texts.caption}</caption>
         <thead>
-          <tr className="border-b border-line text-sm text-fg-muted">
+          <tr className="border-b border-line text-sm text-foreground-muted">
             {[texts.id, texts.year, texts.title, texts.studios, texts.producers, texts.result].map((label) => (
               <th key={label} scope="col" className="py-2 pr-3 font-medium last:pr-0">
                 {label}
@@ -33,8 +33,8 @@ export function MoviesTable({ movies, texts }: { movies: Movie[]; texts: Texts }
               <td className="py-3 pr-3">{id}</td>
               <td className="py-3 pr-3">{year}</td>
               <td className="py-3 pr-3 font-medium">{title}</td>
-              <td className="py-3 pr-3 text-fg-muted">{studios.join(", ")}</td>
-              <td className="py-3 pr-3 text-fg-muted">{producers.join(", ")}</td>
+              <td className="py-3 pr-3 text-foreground-muted">{studios.join(", ")}</td>
+              <td className="py-3 pr-3 text-foreground-muted">{producers.join(", ")}</td>
               <td className="py-3">
                 <ResultBadge winner={winner} texts={texts} />
               </td>
@@ -51,13 +51,13 @@ export function MoviesTable({ movies, texts }: { movies: Movie[]; texts: Texts }
               <ResultBadge winner={winner} texts={texts} />
             </div>
             <dl className="mt-2 grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 text-sm">
-              <dt className="text-fg-muted">{texts.year}</dt>
+              <dt className="text-foreground-muted">{texts.year}</dt>
               <dd className="tabular-nums">{year}</dd>
-              <dt className="text-fg-muted">{texts.studios}</dt>
+              <dt className="text-foreground-muted">{texts.studios}</dt>
               <dd>{studios.join(", ")}</dd>
-              <dt className="text-fg-muted">{texts.producers}</dt>
+              <dt className="text-foreground-muted">{texts.producers}</dt>
               <dd>{producers.join(", ")}</dd>
-              <dt className="text-fg-muted">{texts.id}</dt>
+              <dt className="text-foreground-muted">{texts.id}</dt>
               <dd className="tabular-nums">{id}</dd>
             </dl>
           </li>

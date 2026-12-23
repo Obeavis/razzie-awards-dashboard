@@ -15,8 +15,8 @@ type PaginationProps = {
 
 const itemClassName =
   "flex h-11 min-w-11 cursor-pointer items-center justify-center rounded-control px-3 text-sm tabular-nums sm:h-8 sm:min-w-8 transition-colors disabled:cursor-not-allowed";
-const stepClassName = `${itemClassName} gap-2 border border-field px-3 font-medium text-fg hover:bg-surface disabled:border-line disabled:text-fg-muted/50 disabled:hover:bg-transparent`;
-const idleClassName = `${itemClassName} text-fg-muted hover:bg-surface hover:text-fg`;
+const stepClassName = `${itemClassName} gap-2 border border-field px-3 font-medium text-foreground hover:bg-surface disabled:border-line disabled:text-foreground-muted/50 disabled:hover:bg-transparent`;
+const idleClassName = `${itemClassName} text-foreground-muted hover:bg-surface hover:text-foreground`;
 
 function Chevron({ direction }: { direction: "left" | "right" }) {
   return (
@@ -53,13 +53,13 @@ export function Pagination({ current, total, texts, summary }: PaginationProps) 
 
   return (
     <nav aria-label={texts.label} className="mt-6 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
-      {summary && <p className="text-sm text-fg-muted">{fill(texts.summary, summary)}</p>}
+      {summary && <p className="text-sm text-foreground-muted">{fill(texts.summary, summary)}</p>}
       <ul className="flex flex-wrap items-center gap-1">
         <li className="mr-2">{pageButton(Math.min(current - 1, total), <><Chevron direction="left" />{texts.previous}</>, stepClassName)}</li>
         {pageWindow(current, total).map((item, index) => (
           <li key={item === "gap" ? `gap-${index}` : item} className="hidden sm:block">
             {item === "gap" ? (
-              <span aria-hidden="true" className={`${itemClassName} text-fg-muted`}>
+              <span aria-hidden="true" className={`${itemClassName} text-foreground-muted`}>
                 …
               </span>
             ) : (
@@ -73,7 +73,7 @@ export function Pagination({ current, total, texts, summary }: PaginationProps) 
           </li>
         ))}
         <li className="sm:hidden">
-          <span className={`${itemClassName} text-fg`}>
+          <span className={`${itemClassName} text-foreground`}>
             {current} / {total}
           </span>
         </li>
