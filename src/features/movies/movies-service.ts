@@ -5,7 +5,7 @@ import { parseInput } from "@/lib/parse-input";
 
 export function createMoviesService(repository: MoviesRepository) {
   return {
-    listMovies: (input: unknown) =>
+    listMovies: async (input: unknown) =>
       repository.listMovies(parseInput(listMoviesInputSchema, input)),
 
     yearsWithMultipleWinners: () => repository.yearsWithMultipleWinners(),
@@ -14,7 +14,7 @@ export function createMoviesService(repository: MoviesRepository) {
 
     producerIntervals: () => repository.producerWinIntervals(),
 
-    winnersByYear: (input: unknown) =>
+    winnersByYear: async (input: unknown) =>
       repository.winnersByYear(parseInput(winnersByYearInputSchema, input).year),
   };
 }

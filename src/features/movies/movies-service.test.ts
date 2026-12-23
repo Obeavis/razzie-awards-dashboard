@@ -36,7 +36,7 @@ describe("moviesService.listMovies", () => {
     const repository = createFakeRepository();
     const service = createMoviesService(repository);
 
-    expect(() => service.listMovies({ size: "0" })).toThrow(AppError);
+    await expect(service.listMovies({ size: "0" })).rejects.toBeInstanceOf(AppError);
     expect(repository.listMovies).not.toHaveBeenCalled();
   });
 });
@@ -65,9 +65,11 @@ describe("moviesService.winnersByYear", () => {
     expect(repository.winnersByYear).toHaveBeenCalledWith(2015);
   });
 
-  it("rejects an invalid year before calling the repository", () => {
+  it("rejects an invalid year before calling the repository", async () => {
     const repository = createFakeRepository();
-    expect(() => createMoviesService(repository).winnersByYear({ year: "20" })).toThrow(AppError);
+    await expect(createMoviesService(repository).winnersByYear({ year: "20" })).rejects.toBeInstanceOf(
+      AppError,
+    );
     expect(repository.winnersByYear).not.toHaveBeenCalled();
   });
 });
