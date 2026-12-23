@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import { Geist } from "next/font/google";
 import { notFound } from "next/navigation";
+import { Toaster } from "sonner";
 
 import "@/app/globals.css";
+import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
 import { hasLocale, htmlLang, locales } from "@/i18n/config";
 import { getDictionary } from "@/i18n/get-dictionary";
@@ -29,7 +31,7 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
 
   return (
     <html lang={htmlLang[lang]} className={geist.variable}>
-      <body className="min-h-dvh">
+      <body className="flex min-h-dvh flex-col">
         <a
           href="#content"
           className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-3 focus:z-50 focus:rounded-control focus:bg-primary focus:px-3 focus:py-2 focus:text-canvas"
@@ -40,10 +42,25 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
         <main
           id="content"
           tabIndex={-1}
-          className="mx-auto w-full max-w-7xl px-4 py-8 focus:outline-none sm:px-6 lg:px-10"
+          className="mx-auto w-full max-w-7xl flex-1 px-4 py-8 focus:outline-none sm:px-6 lg:px-10"
         >
           {children}
         </main>
+        <SiteFooter disclaimer={dictionary.footer.disclaimer} />
+        <Toaster
+          theme="dark"
+          position="bottom-right"
+          closeButton
+          style={
+            {
+              "--normal-bg": "var(--color-surface)",
+              "--normal-text": "var(--color-fg)",
+              "--normal-border": "var(--color-field)",
+              "--border-radius": "var(--radius-panel)",
+            } as React.CSSProperties
+          }
+          toastOptions={{ classNames: { error: "!border-2 !border-raspberry", actionButton: "!bg-primary !text-canvas !font-semibold" } }}
+        />
       </body>
     </html>
   );

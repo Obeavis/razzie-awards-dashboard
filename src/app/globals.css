@@ -13,6 +13,28 @@
 
   --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
 
+  --animate-skeleton-in: skeleton-in 200ms ease-out 300ms both;
+
+  @keyframes skeleton-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  --animate-button-sweep: button-sweep 1100ms linear infinite;
+
+  @keyframes button-sweep {
+    from {
+      transform: translateX(-100%);
+    }
+    to {
+      transform: translateX(200%);
+    }
+  }
+
   --radius-control: 0.375rem;
   --radius-panel: 0.625rem;
 }
