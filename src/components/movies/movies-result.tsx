@@ -26,7 +26,14 @@ export async function MoviesResult({
   if (result.data.status === "invalid") return <PanelMessage>{texts.invalid}</PanelMessage>;
 
   const { content, totalElements, totalPages, number, size: pageSize } = result.data.page;
-  if (content.length === 0) return <PanelMessage>{texts.empty}</PanelMessage>;
+  if (content.length === 0) {
+    return (
+      <>
+        <PanelMessage>{texts.empty}</PanelMessage>
+        {totalPages > 0 && <Pagination current={number + 1} total={totalPages} texts={texts.pagination} />}
+      </>
+    );
+  }
 
   return (
     <>

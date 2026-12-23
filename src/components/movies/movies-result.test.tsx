@@ -18,8 +18,8 @@ vi.mock("@/features/movies/movies-list-data", () => ({
   },
 }));
 vi.mock("@/components/movies/pagination", () => ({
-  Pagination: ({ current, total, summary }: { current: number; total: number; summary: { from: number; to: number; total: number } }) => (
-    <p>{`pagina ${current} de ${total}: ${summary.from}-${summary.to} de ${summary.total}`}</p>
+  Pagination: ({ current, total, summary }: { current: number; total: number; summary?: { from: number; to: number; total: number } }) => (
+    <p>{`pagina ${current} de ${total}${summary ? `: ${summary.from}-${summary.to} de ${summary.total}` : ""}`}</p>
   ),
 }));
 
@@ -61,6 +61,14 @@ describe("MoviesResult", () => {
     await renderResult({ year: "1900" });
 
     expect(screen.getByText(movies.empty)).toBeInTheDocument();
+  });
+
+  it("keeps the pagination when the requested page is past the end", async () => {
+    data.load = ok({ ...page, content: [], number: 98 });
+    await renderResult({ page: "99" });
+
+    expect(screen.getByText(movies.empty)).toBeInTheDocument();
+    expect(screen.getByText("pagina 99 de 14")).toBeInTheDocument();
   });
 
   it("explains invalid filters", async () => {
