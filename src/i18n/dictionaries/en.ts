@@ -88,6 +88,12 @@ export const en: Dictionary = {
     retry: "Try again",
     image: "A sad raspberry sitting with its hands on its face",
   },
+  notFound: {
+    title: "Page not found.",
+    description: "The page you are looking for does not exist or has been moved.",
+    back: "Back to home",
+    image: "A confused raspberry scratching its head next to a clapperboard that reads 404",
+  },
   footer: { disclaimer: "Independent project, not affiliated with the Razzie Awards®." },
   language: { label: "Language" },
 };

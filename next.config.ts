@@ -14,7 +14,14 @@ const nextConfig: NextConfig = {
     },
   },
   async redirects() {
-    return [{ source: "/", destination: `/${defaultLocale}`, permanent: false }];
+    return [
+      { source: "/", destination: `/${defaultLocale}`, permanent: false },
+      {
+        source: "/:path((?!pt(?:/|$)|en(?:/|$)|_next/|images/|flags/|icon\\.svg$|favicon\\.ico$).+)",
+        destination: `/${defaultLocale}/:path`,
+        permanent: false,
+      },
+    ];
   },
 };
 
