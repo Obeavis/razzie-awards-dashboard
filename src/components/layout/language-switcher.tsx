@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useId, useRef, useState, type FocusEvent } from "react";
 
 import { localeNames, locales, type Locale } from "@/i18n/config";
@@ -28,6 +28,7 @@ function Flag({ locale }: { locale: Locale }) {
 
 export function LanguageSwitcher({ lang, label }: LanguageSwitcherProps) {
   const pathname = usePathname();
+  const router = useRouter();
   const [open, setOpen] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
   const buttonRef = useRef<HTMLButtonElement>(null);
@@ -87,7 +88,11 @@ export function LanguageSwitcher({ lang, label }: LanguageSwitcherProps) {
                 lang={locale}
                 hrefLang={locale}
                 aria-current={locale === lang ? "true" : undefined}
-                onClick={() => setOpen(false)}
+                onClick={(event) => {
+                  event.preventDefault();
+                  setOpen(false);
+                  router.push(`${hrefFor(locale)}${window.location.search}`);
+                }}
                 className="flex min-h-11 items-center gap-3 rounded-control px-3 text-sm transition-colors hover:bg-line aria-[current=true]:font-semibold"
               >
                 <Flag locale={locale} />

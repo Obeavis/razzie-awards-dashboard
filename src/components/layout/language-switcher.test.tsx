@@ -1,14 +1,17 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import { LanguageSwitcher } from "@/components/layout/language-switcher";
 
-vi.mock("next/navigation", () => ({ usePathname: vi.fn() }));
+vi.mock("next/navigation", () => ({ usePathname: vi.fn(), useRouter: vi.fn() }));
+
+const push = vi.fn();
 
 function renderAt(pathname: string, lang: "pt" | "en" = "pt") {
   vi.mocked(usePathname).mockReturnValue(pathname);
+  vi.mocked(useRouter).mockReturnValue({ push } as unknown as ReturnType<typeof useRouter>);
   render(<LanguageSwitcher lang={lang} label="Idioma" />);
   return screen.getByRole("button", { name: `Idioma: ${lang === "pt" ? "Português" : "English"}` });
 }
@@ -70,5 +73,14 @@ describe("LanguageSwitcher", () => {
     await userEvent.click(renderAt("/pt"));
     await userEvent.click(screen.getByRole("link", { name: "English" }));
     expect(screen.queryByRole("link")).not.toBeInTheDocument();
+  });
+
+  it("keeps the query string when switching language", async () => {
+    window.history.pushState({}, "", "/pt/movies?year=1986&winner=true");
+    await userEvent.click(renderAt("/pt/movies"));
+    await userEvent.click(screen.getByRole("link", { name: "English" }));
+
+    expect(push).toHaveBeenCalledWith("/en/movies?year=1986&winner=true");
+    window.history.pushState({}, "", "/");
   });
 });
