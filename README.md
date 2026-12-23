@@ -1,5 +1,4 @@
 # Razzies
-Demo: **https://razzie-awards-dashboard.vercel.app/**
 
 Dashboard e lista de filmes dos Golden Raspberry Awards (categoria Pior Filme), com dados da API pública do desafio.
 
